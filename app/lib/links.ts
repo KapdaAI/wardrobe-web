@@ -8,11 +8,12 @@
  * attach the APK as `fitted-android.apk` (the tag carries the version, the
  * filename must not). See docs/deploy-live.md.
  *
- * NOTE: these 404 for logged-out visitors while KapdaAI/wardrobe-app is
- * private. Make it public, or move releases to a public repo and change the
- * owner/repo below.
+ * The owner must stay current. This pointed at the old `KapdaAI` org long after
+ * the repo moved to `fittedhq` and kept working only via GitHub's rename
+ * redirect — which disappears the moment anyone else registers that org name,
+ * and the download button would then 404 with nothing in our logs to explain it.
  */
-const RELEASE_REPO = "https://github.com/KapdaAI/wardrobe-app";
+const RELEASE_REPO = "https://github.com/fittedhq/wardrobe-app";
 
 export const ANDROID_APK = `${RELEASE_REPO}/releases/latest/download/fitted-android.apk`;
 
