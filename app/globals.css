@@ -7,7 +7,7 @@
   /* Solid surfaces */
   --color-bg: #0c1712; /* page background */
   --color-bg-deep: #0a130e; /* alternating band */
-  --color-panel: #122019; /* solid card (phone nav, friend card) */
+  --color-panel: #122019; /* solid card (phone nav, outfit card) */
   --color-photo: #151b19; /* garment image backdrop */
   --color-photo-deep: #101b14;
 
@@ -37,9 +37,8 @@
 /* Non-color design values (gradients, glows, decor tints, keyframes). */
 :root {
   --grad-hero: linear-gradient(165deg, #12241b 0%, #0c1712 58%, #0a130e 100%);
-  --grad-friends: linear-gradient(180deg, #0c1712 0%, #12241b 100%);
   --grad-closing: linear-gradient(170deg, #12241b 0%, #0c1712 70%);
-  --grad-waitlist: linear-gradient(
+  --grad-download: linear-gradient(
     170deg,
     rgba(159, 224, 188, 0.12),
     rgba(159, 224, 188, 0.03)

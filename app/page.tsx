@@ -3,10 +3,9 @@ import { Hero } from "./components/Hero";
 import { StatStrip } from "./components/StatStrip";
 import { SmartCapture } from "./components/SmartCapture";
 import { FeatureGrid } from "./components/FeatureGrid";
-import { Friends } from "./components/Friends";
 import { HowItWorks } from "./components/HowItWorks";
-import { Testimonials } from "./components/Testimonials";
-import { Waitlist } from "./components/Waitlist";
+import { Upcoming } from "./components/Upcoming";
+import { Download } from "./components/Download";
 import { Faq } from "./components/Faq";
 import { ClosingCTA } from "./components/ClosingCTA";
 import { Footer } from "./components/Footer";
@@ -20,10 +19,9 @@ export default function Home() {
         <StatStrip />
         <SmartCapture />
         <FeatureGrid />
-        <Friends />
         <HowItWorks />
-        <Testimonials />
-        <Waitlist />
+        <Upcoming />
+        <Download />
         <Faq />
         <ClosingCTA />
       </main>

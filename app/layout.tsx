@@ -18,7 +18,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Fitted — wear what you already own",
   description:
-    "Snap your closet once. AI cuts out every piece, names its colors, and tags it — then plan your week and let friends style you. Join the waitlist.",
+    "Snap your closet once. AI cuts out each piece and names its colors — then build outfits from what you already own and plan them across your week. Private beta, Android first.",
 };
 
 export default function RootLayout({
@@ -31,6 +31,16 @@ export default function RootLayout({
       lang="en"
       className={`${archivo.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
+      <head>
+        {/*
+          Scroll-reveal animations ship their initial state as inline
+          `opacity:0`. With JS off nothing would ever un-hide it, so force every
+          revealed block visible for those visitors.
+        */}
+        <noscript>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

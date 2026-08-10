@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal, Stagger, StaggerItem } from "./motion";
 
 const swatches = ["var(--sw-olive)", "var(--sw-sand)", "var(--sw-blue)", "var(--sw-rust)"];
 
@@ -10,13 +11,13 @@ const features: { n: string; title: string; body: string; extra?: ReactNode }[] 
   },
   {
     n: "02",
-    title: "Auto type detection",
-    body: "Top, bottom, footwear or accessory — sorted onto the right shelf before you look up.",
+    title: "Top or bottom, called for you",
+    body: "The AI picks one and you confirm. Footwear and accessories you still set yourself — that's next on the list.",
   },
   {
     n: "03",
-    title: "Pixel-accurate colors",
-    body: 'AI names the shade, pixel analysis verifies it. "Olive", not "green-ish".',
+    title: "Colors, named",
+    body: 'Up to three dominant shades, named in words you\'d actually use. "Olive", not "#6B7A45".',
     extra: (
       <div className="mt-3.5 flex gap-1.5">
         {swatches.map((c) => (
@@ -31,20 +32,20 @@ const features: { n: string; title: string; body: string; extra?: ReactNode }[] 
   },
   {
     n: "04",
-    title: "Tag suggestions",
-    body: "Striped, cotton, casual, summer — read off the image, yours to accept or ignore.",
+    title: "Tags you invent",
+    body: "No fixed taxonomy to learn. Make up \"chaotic monday\" if you want — tags cut across wardrobes, items and outfits alike.",
   },
   {
     n: "05",
-    title: "Bulk AI import",
-    body: "Drop a pile of photos. Everything processes in the background while you get on with your day.",
+    title: "Bulk import",
+    body: "Send up to ten photos at once and they process in the background while you get on with your day.",
     extra: (
       <>
         <div className="mt-3.5 h-1.5 overflow-hidden rounded-full bg-line-soft">
-          <div className="h-full w-[68%] bg-accent" />
+          <div className="h-full w-[70%] bg-accent" />
         </div>
         <div className="mt-[7px] text-[10px] font-medium tracking-[0.1em] text-muted-dim uppercase">
-          34 of 50 processed
+          7 of 10 processed
         </div>
       </>
     ),
@@ -60,7 +61,7 @@ export function FeatureGrid() {
   return (
     <section id="features" className="border-t border-line bg-bg-deep">
       <div className="mx-auto max-w-[1200px] px-6 py-24 sm:px-10">
-        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end lg:gap-10">
+        <Reveal className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end lg:gap-10">
           <h2 className="max-w-[520px] text-[clamp(26px,6.5vw,48px)] leading-[1.02] font-extrabold tracking-[-0.03em] uppercase">
             <span className="block">The boring part</span>
             <span className="block text-accent">is automated.</span>
@@ -69,11 +70,11 @@ export function FeatureGrid() {
             Cataloguing a closet by hand is why every other wardrobe app dies at
             twelve items. Fitted does the data entry for you.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
-            <div
+            <StaggerItem
               key={f.n}
               className="rounded-[22px] border border-line-soft bg-surface p-[26px]"
             >
@@ -85,9 +86,9 @@ export function FeatureGrid() {
                 {f.body}
               </div>
               {f.extra}
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

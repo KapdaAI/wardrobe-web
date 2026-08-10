@@ -1,11 +1,7 @@
-import { AccentButton, GhostButton, Badge } from "./ui";
+import { AccentButton, GhostButton, Badge, AndroidGlyph } from "./ui";
 import { PhoneMock } from "./PhoneMock";
-
-const avatars = [
-  { initial: "A", bg: "var(--av-1)" },
-  { initial: "R", bg: "var(--av-2)" },
-  { initial: "S", bg: "var(--av-3)" },
-];
+import { HeroReveal } from "./motion";
+import { ANDROID_APK } from "../lib/links";
 
 export function Hero() {
   return (
@@ -20,45 +16,45 @@ export function Hero() {
       />
       <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-[60px] px-6 pt-20 pb-24 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:pt-24 lg:pb-28">
         <div>
-          <Badge>Smart Capture is live</Badge>
-          <h1 className="mt-[26px] text-[clamp(26px,6.8vw,82px)] leading-[0.94] font-extrabold tracking-[-0.035em] uppercase">
-            <span className="block">You own</span>
-            <span className="block">enough clothes.</span>
-            <span className="block text-accent">Wear them.</span>
-          </h1>
-          <p className="mt-6 max-w-[480px] text-[17px] leading-[1.6] text-muted text-pretty sm:text-[18px]">
-            Snap your closet once — our AI cuts out every piece, names its
-            colors, and tags it. Then plan your week, and let your friends tell
-            you what to wear.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-[14px]">
-            <AccentButton>Join the waitlist</AccentButton>
-            <GhostButton>Watch it work</GhostButton>
-          </div>
-          <div className="mt-[30px] flex items-center gap-[22px]">
-            <div className="flex">
-              {avatars.map((a, i) => (
-                <span
-                  key={a.initial}
-                  className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-bg text-[11px] font-bold text-accent ${
-                    i > 0 ? "-ml-2.5" : ""
-                  }`}
-                  style={{ background: a.bg }}
-                >
-                  {a.initial}
-                </span>
-              ))}
-              <span className="-ml-2.5 flex h-8 w-8 items-center justify-center rounded-full border-2 border-bg bg-accent text-[13px] font-bold text-on-accent">
-                +
+          <HeroReveal>
+            <Badge>Smart Capture is live</Badge>
+          </HeroReveal>
+          <HeroReveal delay={0.06}>
+            <h1 className="mt-[26px] text-[clamp(26px,6.8vw,82px)] leading-[0.94] font-extrabold tracking-[-0.035em] uppercase">
+              <span className="block">You own</span>
+              <span className="block">enough clothes.</span>
+              <span className="block text-accent">Wear them.</span>
+            </h1>
+          </HeroReveal>
+          <HeroReveal delay={0.14}>
+            <p className="mt-6 max-w-[480px] text-[17px] leading-[1.6] text-muted text-pretty sm:text-[18px]">
+              Snap your closet once — our AI cuts each piece out of its
+              background and names its colors. Then build fits from what you
+              already own and drop them onto your week.
+            </p>
+          </HeroReveal>
+          <HeroReveal delay={0.22}>
+            <div className="mt-9 flex flex-wrap gap-[14px]">
+              <AccentButton href={ANDROID_APK}>
+                <AndroidGlyph className="mr-2.5 h-[15px] w-[15px]" />
+                Download for Android
+              </AccentButton>
+              <GhostButton href="#ai">See how it works</GhostButton>
+            </div>
+          </HeroReveal>
+          <HeroReveal delay={0.3}>
+            <div className="mt-[30px]">
+              <span className="text-[13px] text-muted-dim">
+                Free while we build it · iOS coming · sign in with Google,
+                that&apos;s the whole signup
               </span>
             </div>
-            <span className="text-[13px] text-muted-dim">
-              Early closets are joining · invites go out every week
-            </span>
-          </div>
+          </HeroReveal>
         </div>
 
-        <PhoneMock />
+        <HeroReveal delay={0.18}>
+          <PhoneMock />
+        </HeroReveal>
       </div>
     </section>
   );

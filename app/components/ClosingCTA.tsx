@@ -1,4 +1,6 @@
-import { AccentButton, GhostButton } from "./ui";
+import { AccentButton, GhostButton, AndroidGlyph } from "./ui";
+import { Reveal } from "./motion";
+import { ANDROID_APK } from "../lib/links";
 
 export function ClosingCTA() {
   return (
@@ -7,7 +9,7 @@ export function ClosingCTA() {
         aria-hidden
         className="pointer-events-none absolute -bottom-[260px] left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[image:var(--glow-radial-strong)]"
       />
-      <div className="relative mx-auto max-w-[900px] px-6 py-24 text-center sm:px-10 lg:py-28">
+      <Reveal className="relative mx-auto max-w-[900px] px-6 py-24 text-center sm:px-10 lg:py-28">
         <div className="font-serif text-[20px] text-accent italic">
           decide once —
         </div>
@@ -16,15 +18,19 @@ export function ClosingCTA() {
           <span className="block">morning.</span>
         </h2>
         <div className="mt-9 flex flex-wrap justify-center gap-[14px]">
-          <AccentButton className="shadow-[var(--glow-cta-strong)]">
-            Join the waitlist
+          <AccentButton
+            href={ANDROID_APK}
+            className="shadow-[var(--glow-cta-strong)]"
+          >
+            <AndroidGlyph className="mr-2.5 h-[15px] w-[15px]" />
+            Download for Android
           </AccentButton>
           <GhostButton href="#top">See the app</GhostButton>
         </div>
         <div className="mt-5 text-[13px] text-muted-dim">
-          Free in beta · iOS &amp; Android · your closet stays yours
+          Free in beta · Android today, iOS next · your closet stays yours
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

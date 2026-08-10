@@ -1,15 +1,18 @@
 import { garment } from "./garment";
+import { Reveal, Stagger, StaggerItem } from "./motion";
 
 export function HowItWorks() {
   return (
     <section className="mx-auto max-w-[1200px] px-6 py-24 sm:px-10 lg:py-28">
-      <h2 className="mb-12 text-center text-[clamp(22px,5.6vw,48px)] leading-[1.02] font-extrabold tracking-[-0.03em] uppercase">
-        <span className="block">Three nights of setup.</span>
-        <span className="block text-accent">Every morning solved.</span>
-      </h2>
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+      <Reveal>
+        <h2 className="mb-12 text-center text-[clamp(22px,5.6vw,48px)] leading-[1.02] font-extrabold tracking-[-0.03em] uppercase">
+          <span className="block">Three nights of setup.</span>
+          <span className="block text-accent">Every morning solved.</span>
+        </h2>
+      </Reveal>
+      <Stagger className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {/* Step one */}
-        <div className="rounded-[24px] border border-line-soft bg-surface-soft p-7">
+        <StaggerItem className="rounded-[24px] border border-line-soft bg-surface-soft p-7">
           <div className="text-[10px] font-bold tracking-[0.16em] text-muted-dim">
             STEP ONE
           </div>
@@ -29,10 +32,10 @@ export function HowItWorks() {
               />
             ))}
           </div>
-        </div>
+        </StaggerItem>
 
         {/* Step two */}
-        <div className="rounded-[24px] border border-line-soft bg-surface-soft p-7">
+        <StaggerItem className="rounded-[24px] border border-line-soft bg-surface-soft p-7">
           <div className="text-[10px] font-bold tracking-[0.16em] text-muted-dim">
             STEP TWO
           </div>
@@ -40,7 +43,8 @@ export function HowItWorks() {
             Cook some fits
           </div>
           <div className="mt-2 text-[14px] leading-[1.6] text-muted">
-            Pair a top with a bottom, add shoes. Or let a friend do it for you.
+            Pair a top with a bottom, add shoes and whatever accessories you
+            want. Save the ones worth repeating.
           </div>
           <div className="relative mt-5 h-20">
             <div
@@ -52,10 +56,10 @@ export function HowItWorks() {
               style={garment("trousers.png")}
             />
           </div>
-        </div>
+        </StaggerItem>
 
         {/* Step three */}
-        <div className="rounded-[24px] border border-line-soft bg-surface-soft p-7">
+        <StaggerItem className="rounded-[24px] border border-line-soft bg-surface-soft p-7">
           <div className="text-[10px] font-bold tracking-[0.16em] text-muted-dim">
             STEP THREE
           </div>
@@ -82,8 +86,8 @@ export function HowItWorks() {
               <span className="ml-auto text-[11px] font-bold text-accent">+</span>
             </div>
           </div>
-        </div>
-      </div>
+        </StaggerItem>
+      </Stagger>
     </section>
   );
 }
