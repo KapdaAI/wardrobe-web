@@ -1,20 +1,23 @@
 /**
  * Outbound links and contacts, in one place.
  *
- * NOTE: ANDROID_APK points at a release on KapdaAI/wardrobe-app, which is
- * currently a PRIVATE repo — the asset 404s for logged-out visitors. Make that
- * repo public, or re-upload the APK to a public releases repo, and update this
- * constant. Nothing else needs to change.
+ * The download URL is deliberately version-less. GitHub redirects
+ * /releases/latest/download/<asset> to the newest release's matching asset, so
+ * cutting a release is all it takes to update the site — no rebuild, no
+ * redeploy. This only works while the asset keeps a STABLE FILENAME: always
+ * attach the APK as `fitted-android.apk` (the tag carries the version, the
+ * filename must not). See docs/deploy-live.md.
+ *
+ * NOTE: these 404 for logged-out visitors while KapdaAI/wardrobe-app is
+ * private. Make it public, or move releases to a public repo and change the
+ * owner/repo below.
  */
-export const ANDROID_APK =
-  "https://github.com/KapdaAI/wardrobe-app/releases/download/v0.1.0/fitted-android-v0.1.0.apk";
+const RELEASE_REPO = "https://github.com/KapdaAI/wardrobe-app";
 
-/** Release notes page — a friendlier landing spot than a raw file download. */
-export const ANDROID_RELEASE =
-  "https://github.com/KapdaAI/wardrobe-app/releases/tag/v0.1.0";
+export const ANDROID_APK = `${RELEASE_REPO}/releases/latest/download/fitted-android.apk`;
 
-export const APK_VERSION = "v0.1.0";
-export const APK_SIZE = "42 MB";
+/** Release notes for whatever the current build is. */
+export const ANDROID_RELEASE = `${RELEASE_REPO}/releases/latest`;
 
 export const CONTACTS = [
   { name: "Harsh", email: "harshkeshari100@gmail.com" },

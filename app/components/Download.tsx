@@ -1,6 +1,6 @@
 import { Badge, AndroidGlyph } from "./ui";
 import { Reveal, Stagger, StaggerItem, Pressable } from "./motion";
-import { ANDROID_APK, ANDROID_RELEASE, APK_VERSION, APK_SIZE } from "../lib/links";
+import { ANDROID_APK, ANDROID_RELEASE } from "../lib/links";
 
 const perks = [
   {
@@ -51,8 +51,10 @@ export function Download() {
             </a>
           </Pressable>
 
+          {/* No version or size here on purpose — they'd go stale the moment a
+              release is cut, and the link already resolves to the newest one. */}
           <div className="mt-3.5 text-[12.5px] text-muted-dim">
-            {APK_VERSION} · {APK_SIZE} · arm64 ·{" "}
+            Latest build · Android 64-bit ·{" "}
             <a
               href={ANDROID_RELEASE}
               target="_blank"
