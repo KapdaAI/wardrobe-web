@@ -42,8 +42,8 @@ export function Nav() {
         <div className="ml-auto flex items-center gap-2.5 sm:gap-[14px]">
           <motion.a
             href={ANDROID_APK}
-            target="_blank"
-            rel="noopener noreferrer"
+            // Same tab on purpose — a new tab strands the download on Android
+            // Chrome. See isFileDownload() in ui.tsx.
             whileTap={still ? undefined : { scale: 0.97 }}
             whileHover={still ? undefined : { scale: 1.02 }}
             transition={{ type: "spring", stiffness: 320, damping: 30 }}

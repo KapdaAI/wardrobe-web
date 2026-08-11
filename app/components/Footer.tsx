@@ -21,8 +21,8 @@ export function Footer() {
           </div>
           <Link
             href={ANDROID_APK}
-            target="_blank"
-            rel="noopener noreferrer"
+            // Same tab on purpose — a new tab strands the download on Android
+            // Chrome. See isFileDownload() in ui.tsx.
             className="mt-4 inline-block text-[13px] font-semibold text-accent transition-opacity hover:opacity-80"
           >
             Download for Android ↗

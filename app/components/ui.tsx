@@ -7,8 +7,21 @@ function isExternal(href: string) {
   return href.startsWith("http");
 }
 
+/**
+ * A link that hands back a file rather than a page — the APK download.
+ *
+ * These must NOT open in a new tab. Android Chrome strands the download when
+ * it starts in a fresh tab that immediately follows a cross-origin redirect
+ * (GitHub's /releases/latest/download/... → signed asset URL): the progress
+ * entry appears and then never completes. Same-tab navigation downloads fine,
+ * which is why the GitHub release page always worked.
+ */
+function isFileDownload(href: string) {
+  return /\.(apk|aab|ipa|zip|dmg)(\?|#|$)/i.test(href);
+}
+
 function linkProps(href: string) {
-  return isExternal(href)
+  return isExternal(href) && !isFileDownload(href)
     ? { target: "_blank" as const, rel: "noopener noreferrer" }
     : {};
 }
